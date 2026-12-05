@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import SEO from '../components/SEO';
 import RevealOnScroll from '../components/RevealOnScroll';
 import { ShieldCheck } from 'lucide-react';
 
@@ -8,6 +9,7 @@ const Privacy: React.FC = () => {
 
     return (
         <div className="w-full pt-20">
+            <SEO title={t('privacy.title')} description={t('privacy.subtitle')} />
             <section className="bg-surface-light py-16 md:py-24">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <RevealOnScroll>
@@ -24,25 +26,25 @@ const Privacy: React.FC = () => {
 
                     <RevealOnScroll delay={200}>
                         <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-12 prose prose-lg max-w-none text-gray-600">
-                            <h3>1. {t('privacy.collection.title')}</h3>
+                            <h2>1. {t('privacy.collection.title')}</h2>
                             <p>{t('privacy.collection.content')}</p>
 
-                            <h3>2. {t('privacy.usage.title')}</h3>
+                            <h2>2. {t('privacy.usage.title')}</h2>
                             <p>{t('privacy.usage.content')}</p>
 
-                            <h3>3. {t('privacy.cookies.title')}</h3>
+                            <h2>3. {t('privacy.cookies.title')}</h2>
                             <p>{t('privacy.cookies.content')}</p>
 
-                            <h3>4. {t('privacy.sharing.title')}</h3>
+                            <h2>4. {t('privacy.sharing.title')}</h2>
                             <p>{t('privacy.sharing.content')}</p>
 
-                            <h3>5. {t('privacy.security.title')}</h3>
+                            <h2>5. {t('privacy.security.title')}</h2>
                             <p>{t('privacy.security.content')}</p>
 
-                            <h3>6. {t('privacy.rights.title')}</h3>
+                            <h2>6. {t('privacy.rights.title')}</h2>
                             <p>{t('privacy.rights.content')}</p>
 
-                            <h3>7. {t('privacy.contact.title')}</h3>
+                            <h2>7. {t('privacy.contact.title')}</h2>
                             <p>{t('privacy.contact.content')}</p>
                         </div>
                     </RevealOnScroll>

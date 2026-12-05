@@ -39,3 +39,5 @@ Thumbs.db
 
 # Large files (host separately)
 OSSEO - EBOOK.pdf
+
+.prerender/

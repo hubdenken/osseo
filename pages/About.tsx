@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { IMAGES } from '../constants';
+import { BUSINESS_ID, IMAGES, SITE_URL, WEBSITE_ID } from '../constants';
 import { Share2, Link as LinkIcon } from 'lucide-react';
 import SEO from '../components/SEO';
 import StructuredData from '../components/StructuredData';
@@ -11,45 +11,27 @@ const About: React.FC = () => {
   const personData = {
     name: t('about.team.specialist.name'),
     jobTitle: t('about.team.specialist.role'),
-    worksFor: {
-      '@type': 'Organization',
-      name: 'Ósseo+'
-    },
+    worksFor: { '@id': BUSINESS_ID },
     image: `https://osseo.pt${IMAGES.DR_ANDREW_HATCH}`,
     url: 'https://osseo.pt/about',
   };
 
-  const articleData = {
-    headline: t('about.hero.title_base'),
-    author: {
-      '@type': 'Organization',
-      name: 'Ósseo+'
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Ósseo+',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://osseo.pt/osseo-mais-imagens1.png'
-      }
-    },
-    image: `https://osseo.pt${IMAGES.STEP_1_EVAL}`,
-    datePublished: '2024-01-01T00:00:00Z',
-    dateModified: new Date().toISOString()
-  };
+  const pageData = {
+      name: t('about.hero.badge'),
+      description: t('about.hero.description'),
+      url: SITE_URL + '/about',
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': BUSINESS_ID },
+    };
 
   return (
     <div className="w-full">
       <SEO 
         title={t('about.hero.badge')} 
         description={t('about.hero.description')} 
-        type="article"
-        author="Ósseo+"
-        publishedTime={articleData.datePublished}
-        modifiedTime={articleData.dateModified}
       />
       <StructuredData type="Person" data={personData} />
-      <StructuredData type="Article" data={articleData} />
+      <StructuredData type="AboutPage" data={pageData} />
       {/* Hero */}
       <section className="relative min-h-[50vh] md:min-h-[70vh] flex flex-col md:flex-row">
         <div className="w-full md:w-1/2 flex items-center justify-center px-5 py-10 md:p-16 lg:p-24 bg-white">

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Menu, X, Globe, ChevronDown, Users, Activity, CreditCard, Phone, HelpCircle, Home, Check } from 'lucide-react';
+import SiteIcon from './SiteIcon';
 
 const Navbar: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -17,9 +17,8 @@ const Navbar: React.FC = () => {
   const currentLanguage = i18n.language.startsWith('en') ? 'English' : 'Português';
 
   const getLinkClasses = (path: string) => {
-    // Check for exact match of pathname and hash (handles both /path and /path#hash)
-    const currentPath = location.pathname + location.hash;
-    const isMatch = currentPath === path || (path === '/' && location.pathname === '/' && location.hash === '');
+    const currentPath = location.pathname.replace(/\/+$/, '') || '/';
+    const isMatch = currentPath === path;
 
     // Base classes
     const base = "flex items-center transition-colors duration-200 py-1 whitespace-nowrap";
@@ -33,14 +32,14 @@ const Navbar: React.FC = () => {
   };
 
   const navLinks = [
-    { name: t('common.home'), path: "/", icon: Home },
-    { name: t('common.about_us'), path: "/about", icon: Users },
-    { name: t('common.services'), path: "/services", icon: Activity },
-    { name: t('common.plans'), path: "/plans", icon: CreditCard },
-    { name: t('common.performance'), path: "/atletas", icon: Activity },
-    { name: t('common.contact'), path: "/contact", icon: Phone },
-    { name: t('common.faq'), path: "/faq", icon: HelpCircle },
-  ];
+    { name: t('common.home'), path: "/", icon: "home" },
+    { name: t('common.about_us'), path: "/about", icon: "users" },
+    { name: t('common.services'), path: "/services", icon: "activity" },
+    { name: t('common.plans'), path: "/plans", icon: "credit-card" },
+    { name: t('common.performance'), path: "/atletas", icon: "activity" },
+    { name: t('common.contact'), path: "/contact", icon: "phone" },
+    { name: t('common.faq'), path: "/faq", icon: "help-circle" },
+  ] as const;
 
   const handleMobileNavClick = (path: string) => {
     setIsOpen(false);
@@ -95,7 +94,7 @@ const Navbar: React.FC = () => {
                 to={link.path}
                 className={getLinkClasses(link.path)}
               >
-                <link.icon className="w-4 h-4 mr-1.5" strokeWidth={2} />
+                <SiteIcon name={link.icon} className="w-4 h-4 mr-1.5" />
                 {link.name}
               </Link>
             ))}
@@ -108,9 +107,9 @@ const Navbar: React.FC = () => {
                 aria-label={t('common.language_selector')}
                 className="flex items-center text-gray-500 hover:text-primary transition-colors text-sm font-medium border-l border-gray-200 pl-6 ml-2 focus:outline-none"
               >
-                <Globe className="w-4 h-4 mr-1" />
+                <SiteIcon name="globe" className="w-4 h-4 mr-1" />
                 <span>{currentLanguage === 'English' ? 'English' : 'Português'}</span>
-                <ChevronDown className={`w-3 h-3 ml-0.5 transition-transform duration-300 ${isLangOpen ? 'rotate-180' : ''}`} />
+                <SiteIcon name="chevron-down" className={`w-3 h-3 ml-0.5 transition-transform duration-300 ${isLangOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {isLangOpen && (
@@ -121,7 +120,7 @@ const Navbar: React.FC = () => {
                       }`}
                   >
                     Português
-                    {i18n.language.startsWith('pt') && <Check size={14} />}
+                    {i18n.language.startsWith('pt') && <SiteIcon name="check" size={14} />}
                   </button>
                   <button
                     onClick={() => changeLanguage('en')}
@@ -129,7 +128,7 @@ const Navbar: React.FC = () => {
                       }`}
                   >
                     English
-                    {i18n.language.startsWith('en') && <Check size={14} />}
+                    {i18n.language.startsWith('en') && <SiteIcon name="check" size={14} />}
                   </button>
                 </div>
               )}
@@ -151,7 +150,7 @@ const Navbar: React.FC = () => {
               aria-label={t('common.switch_language')}
               className="flex items-center text-gray-500 hover:text-primary transition-colors text-xs font-bold uppercase tracking-wider bg-gray-50 px-3 py-1.5 rounded-full"
             >
-              <Globe className="w-3 h-3 mr-1.5" />
+              <SiteIcon name="globe" className="w-3 h-3 mr-1.5" />
               {i18n.language.startsWith('pt') ? 'EN' : 'PT'}
             </button>
 
@@ -161,7 +160,7 @@ const Navbar: React.FC = () => {
               aria-label="Menu"
               aria-expanded={isOpen}
             >
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
+              {isOpen ? <SiteIcon name="x" size={28} /> : <SiteIcon name="menu" size={28} />}
             </button>
           </div>
         </div>
@@ -181,7 +180,7 @@ const Navbar: React.FC = () => {
                   className={`flex items-center px-4 py-4 rounded-xl text-base transition-colors ${isLinkActive ? 'bg-primary/10 text-primary font-bold' : 'font-medium text-gray-700 hover:bg-gray-50 hover:text-primary'
                     }`}
                 >
-                  <link.icon className={`w-5 h-5 mr-3 ${isLinkActive ? 'text-primary' : 'text-gray-400'}`} />
+                  <SiteIcon name={link.icon} className={`w-5 h-5 mr-3 ${isLinkActive ? 'text-primary' : 'text-gray-400'}`} />
                   {link.name}
                 </Link>
               );

@@ -27,3 +27,57 @@
     @apply bg-white text-gray-800 font-body antialiased;
   }
 }
+
+@layer components {
+  .site-icon {
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .site-icon:not([fill]) {
+    fill: none;
+  }
+
+  .site-icon:not([stroke-width]) {
+    stroke-width: 2;
+  }
+
+  .pillar-check-outline {
+    @apply absolute inset-0 transition-[opacity,transform] duration-500 ease-out;
+  }
+
+  .pillar-check-fill {
+    @apply absolute inset-0 transition-[opacity,transform] duration-500 ease-out opacity-0 -rotate-12 scale-75;
+  }
+
+  @media (hover: hover) {
+    .group:hover .pillar-check-outline {
+      @apply opacity-0 rotate-12 scale-75;
+    }
+
+    .group:hover .pillar-check-fill {
+      @apply opacity-100 rotate-0 scale-100;
+    }
+  }
+
+  .pillar-title {
+    @apply absolute bottom-4 left-4 md:bottom-6 md:left-6 text-xl md:text-3xl font-display font-bold text-white uppercase tracking-wider;
+  }
+
+  .pillar-photo {
+    @apply relative overflow-hidden rounded-2xl shadow-lg aspect-[4/3] mb-8 cursor-pointer;
+  }
+}
+
+@keyframes ebookFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.ebook-landing) * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

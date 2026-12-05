@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { CONTACT_INFO } from '../constants';
+import SEO from '../components/SEO';
 import { ArrowRight, CheckCircle, Loader2 } from 'lucide-react';
 import { subscribeToEbook } from '../services/brevo';
 
@@ -104,16 +105,12 @@ export default function EbookLanding() {
 
   return (
     <>
-      <Helmet>
-        <title>Living Bone, Living Strong | Guia Científico Gratuito — Ósseo+</title>
-        <meta
-          name="description"
-          content="O estudo clínico completo do Prof. Dr. Andrew P. Hatch sobre osteoporose, sarcopenia e carregamento osteogénico. 18 capítulos. 7 casos reais. Baseado em evidência."
-        />
-        <meta name="robots" content="index, follow" />
-      </Helmet>
+      <SEO
+        title="Living Bone, Living Strong — ebook gratuito"
+        description="Guia do Dr. Andrew P. Hatch sobre saúde óssea, sarcopenia e carregamento osteogénico."
+      />
 
-      <div className="min-h-screen bg-surface-light text-secondary font-body flex flex-col md:flex-row">
+      <div className="ebook-landing min-h-screen bg-surface-light text-secondary font-body flex flex-col md:flex-row">
 
         {/* ── LEFT: Scrollable Content ── */}
         <div className="w-full md:w-[58%] lg:w-[62%] overflow-y-auto order-2 md:order-1 relative">
@@ -211,6 +208,7 @@ export default function EbookLanding() {
                     key={i}
                     ref={(el) => { chapterRefs.current[i] = el; }}
                     data-idx={i}
+                    data-reveal=""
                     className="border-t border-secondary/10 py-8 flex gap-6 transition-all duration-700"
                     style={{
                       opacity: visibleChapters.has(i) ? 1 : 0,
@@ -327,7 +325,10 @@ export default function EbookLanding() {
                   carregamento osteogénico explicada para si.
                 </p>
 
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <noscript>
+                  <p>Para pedir o ebook, escreva para <a className="underline" href={`mailto:${CONTACT_INFO.EMAIL}`}>{CONTACT_INFO.EMAIL}</a>.</p>
+                </noscript>
+                <form data-js-form="" method="post" onSubmit={handleSubmit} className="space-y-5">
                   {/* Name */}
                   <div className="group">
                     <label
@@ -414,16 +415,7 @@ export default function EbookLanding() {
         </div>
       </div>
 
-      {/* Minimal animation keyframe */}
-      <style>{`
-        @keyframes ebookFadeIn {
-          from { opacity: 0; transform: translateY(12px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-        }
-      `}</style>
+
     </>
   );
 }
