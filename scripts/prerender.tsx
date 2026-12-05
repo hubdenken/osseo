@@ -111,7 +111,7 @@ const llms = ['# Ósseo+', '',
 write('llms.txt', llms);
 
 const card = {
-  $schema: 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json',
+  $schema: SITE_URL + '/.well-known/mcp/server-card.schema.json',
   version: '1.0',
   protocolVersion: '2025-11-25',
   serverInfo: { name: 'pt.osseo/website', title: 'Ósseo+', version: '1.0.0' },
