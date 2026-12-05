@@ -20,7 +20,7 @@ const FAQItem = ({ question, answer }: { question: string, answer: string }) => 
         </span>
         <ChevronDown className={`text-primary transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} size={24} />
       </button>
-      <div className={`overflow-hidden transition-all duration-300 ${isOpen ? 'max-h-96 pb-6' : 'max-h-0'}`}>
+      <div data-faq-answer="" className={`overflow-hidden transition-all duration-300 ${isOpen ? 'max-h-96 pb-6' : 'max-h-0'}`}>
         <p className="text-gray-600 leading-relaxed bg-surface-light p-6 rounded-2xl border border-gray-50">
           {answer}
         </p>

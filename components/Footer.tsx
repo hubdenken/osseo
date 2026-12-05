@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, MessageCircle, ArrowRight } from 'lucide-react';
+import SiteIcon from './SiteIcon';
 import { CONTACT_INFO } from '../constants';
 
 const Footer: React.FC = () => {
@@ -36,7 +36,7 @@ const Footer: React.FC = () => {
                 aria-label="Instagram"
                 className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all transform hover:-translate-y-1"
               >
-                <Instagram size={18} />
+                <SiteIcon name="instagram" size={18} />
               </a>
               <a
                 href={CONTACT_INFO.SOCIAL.FACEBOOK}
@@ -45,7 +45,7 @@ const Footer: React.FC = () => {
                 aria-label="Facebook"
                 className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all transform hover:-translate-y-1"
               >
-                <Facebook size={18} />
+                <SiteIcon name="facebook" size={18} />
               </a>
               <a
                 href={CONTACT_INFO.SOCIAL.LINKEDIN}
@@ -54,7 +54,7 @@ const Footer: React.FC = () => {
                 aria-label="LinkedIn"
                 className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-primary hover:text-white transition-all transform hover:-translate-y-1"
               >
-                <Linkedin size={18} />
+                <SiteIcon name="linkedin" size={18} />
               </a>
             </div>
           </div>
@@ -101,15 +101,15 @@ const Footer: React.FC = () => {
             <h4 className="font-display font-bold text-sm md:text-lg mb-4 md:mb-8 uppercase tracking-widest text-primary">{t('common.contact')}</h4>
             <ul className="space-y-4 md:space-y-6">
               <li className="flex items-start gap-3">
-                <MapPin className="text-primary mt-1 flex-shrink-0" size={18} />
+                <SiteIcon name="map-pin" className="text-primary mt-1 flex-shrink-0" size={18} />
                 <span className="text-gray-200 text-sm font-medium">{CONTACT_INFO.ADDRESS}</span>
               </li>
               <li className="flex items-center gap-3">
-                <Phone className="text-primary flex-shrink-0" size={18} />
-                <a href={`tel:${CONTACT_INFO.PHONE}`} className="text-gray-200 text-sm hover:text-white transition-colors font-medium">{CONTACT_INFO.PHONE}</a>
+                <SiteIcon name="phone" className="text-primary flex-shrink-0" size={18} />
+                <a href={`tel:${CONTACT_INFO.PHONE.replace(/\s/g, '')}`} className="text-gray-200 text-sm hover:text-white transition-colors font-medium">{CONTACT_INFO.PHONE}</a>
               </li>
               <li className="flex items-center gap-3">
-                <Mail className="text-primary flex-shrink-0" size={18} />
+                <SiteIcon name="mail" className="text-primary flex-shrink-0" size={18} />
                 <a href={`mailto:${CONTACT_INFO.EMAIL}`} className="text-gray-200 text-sm hover:text-white transition-colors font-medium">{CONTACT_INFO.EMAIL}</a>
               </li>
             </ul>
@@ -128,7 +128,7 @@ const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white font-bold py-3 px-4 rounded-xl transition-all shadow-lg shadow-primary/10 text-sm group"
               >
-                {t('footer.whatsapp_btn')} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                {t('footer.whatsapp_btn')} <SiteIcon name="arrow-right" size={14} className="group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
           </div>
@@ -139,7 +139,7 @@ const Footer: React.FC = () => {
         <div className="mt-10 md:mt-20 pt-6 md:pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
           <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4">
             <p className="text-gray-300 text-sm font-medium">
-              © {new Date().getFullYear()} Ósseo+. {t('common.all_rights_reserved')}
+              © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Ósseo+. {t('common.all_rights_reserved')}
             </p>
             <span className="hidden md:inline text-white/10">|</span>
             <p className="text-gray-400 text-xs md:text-sm font-medium">

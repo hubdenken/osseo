@@ -1,0 +1,12 @@
+[data-reveal] {
+  opacity: 1 !important;
+  transition: none !important;
+  transform: none !important;
+  translate: none !important;
+}
+[data-js-form] {
+  display: none !important;
+}
+[data-faq-answer] {
+  max-height: none !important;
+}

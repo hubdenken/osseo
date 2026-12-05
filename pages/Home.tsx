@@ -1,23 +1,23 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle, Check, Play, X, Activity, Cpu, Timer, TrendingUp } from 'lucide-react';
+import SiteIcon from '../components/SiteIcon';
 import { useTranslation } from 'react-i18next';
 import RevealOnScroll from '../components/RevealOnScroll';
 import SEO from '../components/SEO';
 import StructuredData from '../components/StructuredData';
-import { IMAGES, CONTACT_INFO } from '../constants';
+import { IMAGES, CONTACT_INFO, SITE_URL, BUSINESS_ID, WEBSITE_ID } from '../constants';
 
 // ID do Vídeo do YouTube
 const YOUTUBE_VIDEO_ID = "R_bPSqu-TIM";
 
 const AnimatedCheck = () => (
   <div className="relative w-5 h-5 mr-3 mt-0.5 flex-shrink-0">
-    <div className="absolute inset-0 transition-[opacity,transform] duration-500 ease-out group-hover:opacity-0 group-hover:rotate-12 group-hover:scale-75">
-      <CheckCircle className="w-5 h-5 text-primary" />
+    <div className="pillar-check-outline">
+      <SiteIcon name="check-circle" className="w-5 h-5 text-primary" />
     </div>
-    <div className="absolute inset-0 transition-[opacity,transform] duration-500 ease-out opacity-0 -rotate-12 scale-75 group-hover:opacity-100 group-hover:rotate-0 group-hover:scale-100">
+    <div className="pillar-check-fill">
       <div className="w-5 h-5 bg-primary rounded-full flex items-center justify-center shadow-md">
-        <Check className="w-3.5 h-3.5 text-white" strokeWidth={3} />
+        <SiteIcon name="check" className="w-3.5 h-3.5 text-white" strokeWidth={3} />
       </div>
     </div>
   </div>
@@ -29,15 +29,20 @@ const Home: React.FC = () => {
 
   const localBusinessData = {
     name: 'Ósseo+',
-    image: `https://osseo.pt${IMAGES.HERO_GRANDPARENT}`,
-    '@id': 'https://osseo.pt',
-    url: 'https://osseo.pt',
-    telephone: CONTACT_INFO.PHONE,
+    '@id': BUSINESS_ID,
+    url: SITE_URL + '/',
+    description: t('home.hero.description'),
+    image: SITE_URL + IMAGES.HERO_GRANDPARENT,
+    logo: SITE_URL + '/assets/1_CORES.png',
+    email: CONTACT_INFO.EMAIL,
+    telephone: CONTACT_INFO.PHONE.replace(/\s/g, ''),
+    hasMap: CONTACT_INFO.MAP_LINK,
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'R. Cidade de Goa 24',
       addressLocality: 'Sacavém',
-      postalCode: '2685-039',
+      addressRegion: 'Lisboa',
+      postalCode: '2685-038',
       addressCountry: 'PT'
     },
     geo: {
@@ -62,28 +67,35 @@ const Home: React.FC = () => {
     sameAs: [
       CONTACT_INFO.SOCIAL.INSTAGRAM,
       CONTACT_INFO.SOCIAL.FACEBOOK,
-      CONTACT_INFO.SOCIAL.LINKEDIN
+      CONTACT_INFO.SOCIAL.LINKEDIN,
+      CONTACT_INFO.MAP_LINK
     ]
   };
 
   const webSiteData = {
     name: 'Ósseo+',
-    url: 'https://osseo.pt',
+    '@id': WEBSITE_ID,
+    url: SITE_URL + '/',
+    publisher: { '@id': BUSINESS_ID },
     description: t('home.hero.description'),
-    inLanguage: 'pt-PT'
+    inLanguage: ['pt-PT', 'en']
   };
 
   return (
     <div className="w-full">
       <SEO 
-        title={t('common.home')} 
-        description={t('home.hero.description')} 
-        type="website"
-        publishedTime="2024-01-01T00:00:00Z"
-        modifiedTime={new Date().toISOString()}
+        title={t('home_seo_title')}
+        description={t('home.hero.description')}
       />
       <StructuredData type="LocalBusiness" data={localBusinessData} />
       <StructuredData type="WebSite" data={webSiteData} />
+      <StructuredData type="WebPage" data={{
+        '@id': SITE_URL + '/#home',
+        url: SITE_URL + '/',
+        name: t('home_seo_title'),
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': BUSINESS_ID },
+      }} />
       {/* Hero Section */}
       <section className="relative min-h-[calc(100vh-5rem)] flex flex-col md:flex-row">
         <div className="w-full md:w-1/2 flex items-center justify-center px-5 py-10 md:p-16 lg:p-24 bg-surface-light">
@@ -136,7 +148,7 @@ const Home: React.FC = () => {
               <div className="absolute inset-0 bg-white/30 rounded-full animate-ping w-20 h-20"></div>
               <div className="relative w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/50 transition-all duration-300 group-hover/btn:bg-white/30 group-hover/btn:scale-110">
                 <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
-                  <Play className="w-6 h-6 text-primary ml-1" fill="currentColor" />
+                  <SiteIcon name="play" className="w-6 h-6 text-primary ml-1" fill="currentColor" />
                 </div>
               </div>
             </button>
@@ -154,7 +166,7 @@ const Home: React.FC = () => {
               className="absolute -top-12 right-0 md:top-6 md:right-6 z-20 p-3 bg-primary text-white rounded-full shadow-lg hover:bg-primary-dark hover:scale-110 transition-all duration-300 flex items-center justify-center group"
               aria-label="Fechar vídeo"
             >
-              <X size={20} className="group-hover:rotate-90 transition-transform duration-300" />
+              <SiteIcon name="x" size={20} className="group-hover:rotate-90 transition-transform duration-300" />
             </button>
             <iframe
               className="w-full h-full"
@@ -174,7 +186,7 @@ const Home: React.FC = () => {
           <RevealOnScroll>
             <div className="space-y-8">
               <span className="inline-block p-3 bg-primary/10 rounded-2xl text-primary transform rotate-12">
-                <Activity size={32} />
+                <SiteIcon name="activity" size={32} />
               </span>
               <blockquote className="relative">
                 <p className="font-display font-bold text-xl sm:text-2xl md:text-5xl lg:text-6xl text-gray-900 leading-[1.2] italic tracking-tight">
@@ -206,10 +218,10 @@ const Home: React.FC = () => {
             {/* Balance */}
             <RevealOnScroll delay={100} className="h-full">
               <div className="group h-full flex flex-col">
-                <div className="relative overflow-hidden rounded-2xl shadow-lg aspect-[4/3] mb-8 cursor-pointer">
+                <div className="pillar-photo">
                   <img src={IMAGES.PILLAR_BALANCE} loading="lazy" alt={t('home.pillars.balance.title')} className="w-full h-full object-cover object-top transform group-hover:scale-110 transition-transform duration-700" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                  <h3 className="absolute bottom-4 left-4 md:bottom-6 md:left-6 text-xl md:text-3xl font-display font-bold text-white uppercase tracking-wider">{t('home.pillars.balance.title')}</h3>
+                  <h3 className="pillar-title">{t('home.pillars.balance.title')}</h3>
                 </div>
                 <ul className="space-y-3 px-2 flex-grow">
                   <li className="flex items-start">
@@ -231,10 +243,10 @@ const Home: React.FC = () => {
             {/* Strength */}
             <RevealOnScroll delay={300} className="h-full">
               <div className="group h-full flex flex-col">
-                <div className="relative overflow-hidden rounded-2xl shadow-lg aspect-[4/3] mb-8 cursor-pointer">
+                <div className="pillar-photo">
                   <img src={IMAGES.OLD_COUPLE_HAPPY} loading="lazy" alt={t('home.pillars.strength.title')} className="w-full h-full object-cover object-top transform group-hover:scale-105 transition-transform duration-700" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                  <h3 className="absolute bottom-4 left-4 md:bottom-6 md:left-6 text-xl md:text-3xl font-display font-bold text-white uppercase tracking-wider">{t('home.pillars.strength.title')}</h3>
+                  <h3 className="pillar-title">{t('home.pillars.strength.title')}</h3>
                 </div>
                 <ul className="space-y-3 px-2 flex-grow">
                   <li className="flex items-start">
@@ -256,10 +268,10 @@ const Home: React.FC = () => {
             {/* Bone Health */}
             <RevealOnScroll delay={500} className="h-full">
               <div className="group h-full flex flex-col">
-                <div className="relative overflow-hidden rounded-2xl shadow-lg aspect-[4/3] mb-8 cursor-pointer">
+                <div className="pillar-photo">
                   <img src={IMAGES.BONES_LEG} loading="lazy" alt={t('home.pillars.bone_health.title')} className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-                  <h3 className="absolute bottom-4 left-4 md:bottom-6 md:left-6 text-xl md:text-3xl font-display font-bold text-white uppercase tracking-wider">{t('home.pillars.bone_health.title')}</h3>
+                  <h3 className="pillar-title">{t('home.pillars.bone_health.title')}</h3>
                 </div>
                 <ul className="space-y-3 px-2 flex-grow">
                   <li className="flex items-start">
@@ -300,7 +312,7 @@ const Home: React.FC = () => {
             <RevealOnScroll delay={100} className="h-full">
               <div className="flex flex-col items-center text-center p-4 md:p-8 rounded-2xl bg-white shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 h-full">
                 <div className="w-12 h-12 md:w-16 md:h-16 mb-3 md:mb-6 text-primary bg-primary/10 rounded-full flex items-center justify-center">
-                  <Activity className="w-6 h-6 md:w-8 md:h-8" />
+                  <SiteIcon name="activity" className="w-6 h-6 md:w-8 md:h-8" />
                 </div>
                 <h3 className="text-sm md:text-lg font-bold text-gray-900 mb-1 md:mb-2">{t('home.features.item1_title')}</h3>
                 <p className="text-xs md:text-sm text-gray-500">{t('home.features.item1_desc')}</p>
@@ -310,7 +322,7 @@ const Home: React.FC = () => {
             <RevealOnScroll delay={200} className="h-full">
               <div className="flex flex-col items-center text-center p-4 md:p-8 rounded-2xl bg-white shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 h-full">
                 <div className="w-12 h-12 md:w-16 md:h-16 mb-3 md:mb-6 text-primary bg-primary/10 rounded-full flex items-center justify-center">
-                  <Cpu className="w-6 h-6 md:w-8 md:h-8" />
+                  <SiteIcon name="cpu" className="w-6 h-6 md:w-8 md:h-8" />
                 </div>
                 <h3 className="text-sm md:text-lg font-bold text-gray-900 mb-1 md:mb-2">{t('home.features.item2_title')}</h3>
                 <p className="text-xs md:text-sm text-gray-500">{t('home.features.item2_desc')}</p>
@@ -320,7 +332,7 @@ const Home: React.FC = () => {
             <RevealOnScroll delay={300} className="h-full">
               <div className="flex flex-col items-center text-center p-4 md:p-8 rounded-2xl bg-white shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 h-full">
                 <div className="w-12 h-12 md:w-16 md:h-16 mb-3 md:mb-6 text-primary bg-primary/10 rounded-full flex items-center justify-center">
-                  <Timer className="w-6 h-6 md:w-8 md:h-8" />
+                  <SiteIcon name="timer" className="w-6 h-6 md:w-8 md:h-8" />
                 </div>
                 <h3 className="text-sm md:text-lg font-bold text-gray-900 mb-1 md:mb-2">{t('home.features.item3_title')}</h3>
                 <p className="text-xs md:text-sm text-gray-500">{t('home.features.item3_desc')}</p>
@@ -330,7 +342,7 @@ const Home: React.FC = () => {
             <RevealOnScroll delay={400} className="h-full">
               <div className="flex flex-col items-center text-center p-4 md:p-8 rounded-2xl bg-white shadow-sm hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 h-full">
                 <div className="w-12 h-12 md:w-16 md:h-16 mb-3 md:mb-6 text-primary bg-primary/10 rounded-full flex items-center justify-center">
-                  <TrendingUp className="w-6 h-6 md:w-8 md:h-8" />
+                  <SiteIcon name="trending-up" className="w-6 h-6 md:w-8 md:h-8" />
                 </div>
                 <h3 className="text-sm md:text-lg font-bold text-gray-900 mb-1 md:mb-2">{t('home.features.item4_title')}</h3>
                 <p className="text-xs md:text-sm text-gray-500">{t('home.features.item4_desc')}</p>

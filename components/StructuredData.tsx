@@ -1,25 +1,12 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 
 interface StructuredDataProps {
-  type: 'LocalBusiness' | 'FAQPage' | 'Article' | 'Person' | 'WebSite';
-  data: any;
+  type: 'LocalBusiness' | 'FAQPage' | 'AboutPage' | 'Person' | 'WebSite' | 'WebPage' | 'Service';
+  data: Record<string, unknown>;
 }
 
-const StructuredData: React.FC<StructuredDataProps> = ({ type, data }) => {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': type,
-    ...data,
-  };
-
-  return (
-    <Helmet>
-      <script type="application/ld+json">
-        {JSON.stringify(schema)}
-      </script>
-    </Helmet>
-  );
-};
-
-export default StructuredData;
+export default function StructuredData({ type, data }: StructuredDataProps) {
+  const schema = JSON.stringify({ '@context': 'https://schema.org', '@type': type, ...data })
+    .replace(/</g, '\\u003c');
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />;
+}

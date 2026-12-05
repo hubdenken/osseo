@@ -73,6 +73,9 @@ const Contact: React.FC = () => {
                   <div className="w-12 h-1 bg-primary rounded-full"></div>
                 </div>
 
+                <noscript>
+                  <a className="text-primary underline" href={`mailto:${CONTACT_INFO.EMAIL}`}>{CONTACT_INFO.EMAIL}</a>
+                </noscript>
                 {status === 'success' ? (
                   <div className="bg-green-50 border border-green-100 p-10 rounded-2xl text-center space-y-6 animate-fade-in">
                     <div className="w-20 h-20 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto shadow-lg shadow-green-200">
@@ -91,7 +94,7 @@ const Contact: React.FC = () => {
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                  <form data-js-form="" method="post" onSubmit={handleSubmit} className="space-y-6">
                     {status === 'error' && (
                       <div className="p-4 bg-red-50 border border-red-100 text-red-600 rounded-xl text-sm font-medium flex items-center gap-3">
                         <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import SEO from '../components/SEO';
 import RevealOnScroll from '../components/RevealOnScroll';
 import { FileText } from 'lucide-react';
 
@@ -8,6 +9,7 @@ const Terms: React.FC = () => {
 
     return (
         <div className="w-full pt-20">
+            <SEO title={t('terms.title')} description={t('terms.subtitle')} />
             <section className="bg-surface-light py-16 md:py-24">
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <RevealOnScroll>
@@ -24,27 +26,27 @@ const Terms: React.FC = () => {
 
                     <RevealOnScroll delay={200}>
                         <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-8 md:p-12 prose prose-lg max-w-none text-gray-600">
-                            <h3>1. {t('terms.acceptance.title')}</h3>
+                            <h2>1. {t('terms.acceptance.title')}</h2>
                             <p>{t('terms.acceptance.content')}</p>
 
-                            <h3>2. {t('terms.services.title')}</h3>
+                            <h2>2. {t('terms.services.title')}</h2>
                             <p>{t('terms.services.content')}</p>
 
-                            <h3>3. {t('terms.medical.title')}</h3>
+                            <h2>3. {t('terms.medical.title')}</h2>
                             <p className="p-4 bg-yellow-50 border-l-4 border-yellow-400 text-yellow-800 rounded-r-lg font-medium">
                                 {t('terms.medical.content')}
                             </p>
 
-                            <h3>4. {t('terms.User_responsibilities.title')}</h3>
+                            <h2>4. {t('terms.User_responsibilities.title')}</h2>
                             <p>{t('terms.User_responsibilities.content')}</p>
 
-                            <h3>5. {t('terms.intellectual_property.title')}</h3>
+                            <h2>5. {t('terms.intellectual_property.title')}</h2>
                             <p>{t('terms.intellectual_property.content')}</p>
 
-                            <h3>6. {t('terms.changes.title')}</h3>
+                            <h2>6. {t('terms.changes.title')}</h2>
                             <p>{t('terms.changes.content')}</p>
 
-                            <h3>7. {t('terms.contact.title')}</h3>
+                            <h2>7. {t('terms.contact.title')}</h2>
                             <p>{t('terms.contact.content')}</p>
                         </div>
                     </RevealOnScroll>

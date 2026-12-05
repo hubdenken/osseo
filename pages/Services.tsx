@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { IMAGES } from '../constants';
+import { BUSINESS_ID, IMAGES, SITE_URL } from '../constants';
 import { Activity, Zap, Shield, CheckCircle, Check, ArrowRight } from 'lucide-react';
 import RevealOnScroll from '../components/RevealOnScroll';
 import YouTubeBackground from '../components/YouTubeBackground';
@@ -24,23 +24,11 @@ const AnimatedCheck = () => (
 const Services: React.FC = () => {
     const { t } = useTranslation();
 
-    const articleData = {
-        headline: t('services.hero.title_base'),
-        author: {
-          '@type': 'Organization',
-          name: 'Ósseo+'
-        },
-        publisher: {
-          '@type': 'Organization',
-          name: 'Ósseo+',
-          logo: {
-            '@type': 'ImageObject',
-            url: 'https://osseo.pt/osseo-mais-imagens1.png'
-          }
-        },
-        image: `https://osseo.pt${IMAGES.SERVICE_HERO}`,
-        datePublished: '2024-01-01T00:00:00Z',
-        dateModified: new Date().toISOString()
+    const pageData = {
+      name: t('services.hero.badge'),
+      description: t('services.hero.description'),
+      url: SITE_URL + '/services',
+      provider: { '@id': BUSINESS_ID },
     };
 
     return (
@@ -48,12 +36,8 @@ const Services: React.FC = () => {
             <SEO 
                 title={t('services.hero.badge')} 
                 description={t('services.hero.description')} 
-                type="article"
-                author="Ósseo+"
-                publishedTime={articleData.datePublished}
-                modifiedTime={articleData.dateModified}
             />
-            <StructuredData type="Article" data={articleData} />
+            <StructuredData type="Service" data={pageData} />
             {/* Hero */}
             {/* Hero */}
             <section className="relative min-h-[50vh] md:min-h-[60vh] flex flex-col md:flex-row">

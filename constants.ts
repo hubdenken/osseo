@@ -1,3 +1,7 @@
+export const SITE_URL = 'https://osseo.pt';
+export const BUSINESS_ID = SITE_URL + '/#osseo';
+export const WEBSITE_ID = SITE_URL + '/#website';
+
 // Direct links to images as requested
 export const IMAGES = {
   HERO_GRANDPARENT: "/osseo-mais-imagens10.png",
