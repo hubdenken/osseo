@@ -1,0 +1,102 @@
+[
+  {
+    "path": "/",
+    "slug": "index",
+    "htmlFile": "index.html",
+    "markdownFile": "index.md",
+    "title": "Saúde óssea, força e equilíbrio em Sacavém | Ósseo+",
+    "description": "Uma abordagem revolucionária à longevidade, focada na saúde óssea, força e equilíbrio através da tecnologia biomecânica de elite.",
+    "section": "Ósseo+",
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/about",
+    "slug": "about",
+    "htmlFile": "page-html/about.html",
+    "markdownFile": "about.md",
+    "title": "A Nossa Missão | Ósseo+",
+    "description": "O Ósseo+ nasceu da necessidade de oferecer uma solução científica e tecnológica para a preservação da autonomia e vitalidade ao longo da vida.",
+    "section": "Ósseo+",
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/services",
+    "slug": "services",
+    "htmlFile": "page-html/services.html",
+    "markdownFile": "services.md",
+    "title": "Metodologia de Elite | Ósseo+",
+    "description": "O nosso método integra os três pilares fundamentais da integridade física humana: Bone (Osso), Strength (Força) e Balance (Equilíbrio).",
+    "section": "Ósseo+",
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/plans",
+    "slug": "plans",
+    "htmlFile": "page-html/plans.html",
+    "markdownFile": "plans.md",
+    "title": "Planos | Ósseo+",
+    "description": "Planos personalizados desenhados para as suas necessidades específicas e objetivos de saúde.",
+    "section": "Ósseo+",
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/atletas",
+    "slug": "atletas",
+    "htmlFile": "page-html/atletas.html",
+    "markdownFile": "atletas.md",
+    "title": "Performance | Ósseo+",
+    "description": "O Ósseo+ Performance é um sistema de avaliação e treino de força de alta precisão, desenvolvido para atletas que procuram resultados mensuráveis — não suposições.",
+    "section": "Ósseo+",
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/faq",
+    "slug": "faq",
+    "htmlFile": "page-html/faq.html",
+    "markdownFile": "faq.md",
+    "title": "FAQ | Ósseo+",
+    "description": "Encontre respostas rápidas para as questões mais comuns sobre o nosso método.",
+    "section": "Informações e recursos",
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/contact",
+    "slug": "contact",
+    "htmlFile": "page-html/contact.html",
+    "markdownFile": "contact.md",
+    "title": "Contacto | Ósseo+",
+    "description": "Estamos aqui para esclarecer todas as suas dúvidas e ajudar no seu percurso.",
+    "section": "Informações e recursos",
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/ebook",
+    "slug": "ebook",
+    "htmlFile": "page-html/ebook.html",
+    "markdownFile": "ebook.md",
+    "title": "Living Bone, Living Strong — ebook gratuito | Ósseo+",
+    "description": "Guia do Dr. Andrew P. Hatch sobre saúde óssea, sarcopenia e carregamento osteogénico.",
+    "section": "Informações e recursos",
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/terms",
+    "slug": "terms",
+    "htmlFile": "page-html/terms.html",
+    "markdownFile": "terms.md",
+    "title": "Termos de Uso | Ósseo+",
+    "description": "Por favor, leia atentamente os termos e condições de utilização do nosso website e serviços.",
+    "section": "Informações e recursos",
+    "lastModified": "2026-12-05"
+  },
+  {
+    "path": "/privacy",
+    "slug": "privacy",
+    "htmlFile": "page-html/privacy.html",
+    "markdownFile": "privacy.md",
+    "title": "Política de Privacidade | Ósseo+",
+    "description": "A sua privacidade é importante para nós. Saiba como recolhemos, utilizamos e protegemos os seus dados.",
+    "section": "Informações e recursos",
+    "lastModified": "2026-12-05"
+  }
+]

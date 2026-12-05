@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {
+    "name": "pt.osseo/website",
+    "title": "Ósseo+",
+    "version": "1.0.0"
+  },
+  "description": "Consulta em Markdown das páginas públicas da Ósseo+.",
+  "documentationUrl": "https://osseo.pt/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://osseo.pt/mcp"
+  },
+  "capabilities": {
+    "resources": {}
+  },
+  "resources": [
+    "dynamic"
+  ]
+}

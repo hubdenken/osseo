@@ -1,8 +1,19 @@
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
-</IfModule>
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+RewriteEngine On
+RewriteRule ^page-html(?:/|$) - [R=404,L]
+RewriteRule ^mcp/?$ mcp.php [L]
+
+RewriteRule ^(?:index\.html)?$ site.php [L]
+RewriteRule \.md$ site.php [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ site.php [L]
+
+<Files "server-card.json">
+  ForceType application/json
+  Header set Access-Control-Allow-Origin "*"
+  Header set Access-Control-Allow-Methods "GET, HEAD"
+  Header set Access-Control-Allow-Headers "Content-Type"
+</Files>
